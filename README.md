@@ -16,17 +16,12 @@ dsa-exercises/
 │       └── README.md                   # Complexity analysis & usage
 ├── 03-arrays/
 │   └── ndarray/
-│       ├── ndarray.hpp                 # Generic N-Dimensional Array (raw array storage)
-│       ├── main.cpp                    # Interactive NDArray CLI
-│       ├── test_ndarray.cpp            # Unit tests (layouts, addresses, exceptions)
-│       └── README.md
+│       ├── ndarray.cpp                 # N-Dimensional Array (raw 1D array storage)
+│       └── README.md                   # Offset formula & usage
 ├── 05-stack/
 │   └── expression_calculator/
-│       ├── stack.hpp                   # Custom dynamic Stack<T> & ArrayList<T>
-│       ├── calculator.hpp              # Infix <-> Postfix / Prefix converter & evaluator
-│       ├── main.cpp                    # Interactive Calculator CLI
-│       ├── test_calculator.cpp         # Unit tests (precedence, unary ops, errors)
-│       └── README.md
+│       ├── calculator.cpp              # Infix -> Postfix / Prefix converter & evaluator
+│       └── README.md                   # Features & usage
 ├── .gitignore
 └── README.md
 ```
@@ -56,20 +51,20 @@ $$\det(A) = \sum_{j=0}^{n-1} (-1)^j \, a_{0,j} \, \det(M_{0,j})$$
 - **Space Complexity:** $O(n^3)$ (due to minor submatrices allocated along the recursion stack)
 - See [01-recursion/laplace_determinant/README.md](01-recursion/laplace_determinant/README.md) for the full derivation.
 
-### 03. Arrays Project: Generic N-Dimensional Array (`NDArray`)
+### 03. Arrays Project: N-Dimensional Array (`NDArray`)
 
-A generic N-dimensional array (`NDArray<T>`) backed strictly by a flat contiguous raw 1D array (zero STL containers):
-- **Primary Access Methods:** `assign(indices, value)` and `read(indices)` in $O(N)$ time.
-- **Explicit Offset & Memory Address Calculation:** Supports both **Row-Major** and **Column-Major** layouts with precomputed strides, `computeOffset()`, `computeByteOffset()`, `elementAddress()`, and step-by-step `explainAddress()`.
-- **Exception Handling:** Full input validation via `InvalidDimensionException`, `DimensionMismatchException`, and `IndexOutOfBoundsException`.
-- See [03-arrays/ndarray/README.md](03-arrays/ndarray/README.md) for offset formulas and usage.
+An N-dimensional array (`NDArray<T>`) backed strictly by a flat 1D raw array with Row-Major layout:
+- **Primary Access Methods:** `assign` and `read` in $O(N)$ time.
+- **Offset & Memory Address Calculation:** Explicit Row-Major stride/offset computation and memory address display (`computeOffset`, `elementAddress`, `printAddressInfo`).
+- **Exception Handling:** Input validation for invalid dimensions, mismatched index counts, and out-of-bounds indices.
+- See [03-arrays/ndarray/README.md](03-arrays/ndarray/README.md) for details.
 
 ### 04. Stack Mini-Project: Expression Calculator (Infix, Postfix & Prefix)
 
-A stack-based mathematical expression converter and evaluator implemented from scratch with a custom dynamic `Stack<T>` (no `std::stack` or `std::vector`):
-- **Conversions:** Infix $\to$ Postfix (with optional stack trace), Infix $\to$ Prefix, Postfix $\to$ Infix, and Prefix $\to$ Infix — supports both numeric and symbolic expressions (e.g., `x - y - z * (a + b)`).
-- **Evaluators:** Left-to-right Postfix evaluator and right-to-left Prefix evaluator supporting `+`, `-`, `*`, `/`, `%`, right-associative `^`, parentheses, floating-point numbers, and unary minus.
-- **Error Handling:** Detects empty input, invalid characters, mismatched parentheses, malformed syntax, and division/modulo by zero via `CalculatorException`.
+A stack-based mathematical expression converter and evaluator using a custom dynamic `Stack<T>`:
+- **Conversions:** Infix $\to$ Postfix and Infix $\to$ Prefix (supports numeric and symbolic expressions).
+- **Evaluators:** Left-to-right Postfix evaluator and right-to-left Prefix evaluator supporting `+`, `-`, `*`, `/`, right-associative `^`, parentheses, decimals, and unary minus.
+- **Error Handling:** Detects empty input, invalid characters, mismatched parentheses, malformed syntax, and division by zero.
 - See [05-stack/expression_calculator/README.md](05-stack/expression_calculator/README.md) for details.
 
 ---
@@ -89,13 +84,13 @@ cd 01-recursion/laplace_determinant
 g++ -std=c++17 -O2 laplace_determinant.cpp -o laplace_determinant
 ./laplace_determinant
 
-# 03. NDArray (CLI & Unit Tests)
+# 03. NDArray
 cd 03-arrays/ndarray
-g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o ndarray_cli && ./ndarray_cli
-g++ -std=c++17 -O2 -Wall -Wextra test_ndarray.cpp -o test_ndarray && ./test_ndarray
+g++ -std=c++17 -O2 -Wall -Wextra ndarray.cpp -o ndarray
+./ndarray
 
-# 04. Expression Calculator (CLI & Unit Tests)
+# 04. Expression Calculator
 cd 05-stack/expression_calculator
-g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o calculator_cli && ./calculator_cli
-g++ -std=c++17 -O2 -Wall -Wextra test_calculator.cpp -o test_calculator && ./test_calculator
+g++ -std=c++17 -O2 -Wall -Wextra calculator.cpp -o calculator
+./calculator
 ```

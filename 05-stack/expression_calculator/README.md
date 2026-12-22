@@ -1,36 +1,36 @@
 # Expression Calculator (Infix, Postfix & Prefix)
 
-A stack-based mathematical expression converter and evaluator written in modern C++17 with **zero STL containers** (built entirely on a custom dynamic `Stack<T>` and `ArrayList<T>`).
+A stack-based mathematical expression converter and evaluator in C++, implemented using a custom dynamic array-based `Stack<T>`.
+
+---
 
 ## Features
 
-- **Custom Stack (`stack.hpp`):** Raw-array dynamic `Stack<T>` with Rule-of-Five memory management and `StackException` on underflow.
-- **Full Conversions:**
-  - **Infix $\to$ Postfix** (Shunting-Yard algorithm with optional step-by-step stack trace)
-  - **Infix $\to$ Prefix** (Reverse $\to$ Modified Shunting-Yard with flipped associativity $\to$ Reverse)
-  - **Postfix $\to$ Infix** and **Prefix $\to$ Infix**
-  - Supports both **numeric** and **symbolic** expressions (e.g., `x - y - z * (a + b)`).
-- **Dual Evaluation:**
-  - **Postfix Evaluation** (left-to-right stack scan)
-  - **Prefix Evaluation** (right-to-left stack scan with `lhs` popped before `rhs`)
-- **Operators & Precedence:**
-  - `+`, `-` (precedence 1, left-associative)
-  - `*`, `/`, `%` (precedence 2, left-associative)
-  - Unary `-` (`neg`, precedence 3, right-associative — correctly handles `-3^2 = -9`, `(-3)^2 = 9`, `2^-3 = 0.125`, `-(3+4) = -7`)
-  - `^` (precedence 4, right-associative — `2^3^2 = 512`)
-- **Strict Validation & Error Handling (`CalculatorException`):**
-  - Mismatched/unclosed parentheses, empty input, invalid characters, consecutive operators/operands, division/modulo by zero, and symbolic evaluation guard.
+- **Custom `Stack<T>`**: dynamic array-backed stack with `push`, `pop`, `peek`, and underflow protection.
+- **Conversions**:
+  - **Infix $\to$ Postfix** via the Shunting-Yard algorithm.
+  - **Infix $\to$ Prefix** via reverse, modified Shunting-Yard (flipped associativity), and reverse.
+  - Supports both numeric expressions and symbolic variables (e.g. `a + b * c`).
+- **Evaluation**:
+  - Evaluates both **Postfix** (left-to-right scan) and **Prefix** (right-to-left scan) using `Stack<double>`.
+  - Supports `+`, `-`, `*`, `/`, right-associative `^`, parentheses, decimals, and unary minus.
+- **Error Handling**: validates empty input, invalid characters, mismatched parentheses, malformed syntax, and division by zero.
 
-## Compile & Run
+---
+
+## How to Compile & Run
 
 ```bash
-cd 05-stack/expression_calculator
+g++ -std=c++17 -O2 -Wall -Wextra calculator.cpp -o calculator
+./calculator
+```
 
-# Interactive CLI
-g++ -std=c++17 -O2 -Wall -Wextra main.cpp -o calculator_cli
-./calculator_cli
+Example:
 
-# Automated Unit Tests
-g++ -std=c++17 -O2 -Wall -Wextra test_calculator.cpp -o test_calculator
-./test_calculator
+```text
+> (10 - 3) - 2 * (4 + 5)
+Postfix : 10 3 - 2 4 5 + * -
+Prefix  : - - 10 3 * 2 + 4 5
+Result (Postfix): -11
+Result (Prefix) : -11
 ```
